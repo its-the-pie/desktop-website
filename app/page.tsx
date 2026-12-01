@@ -4,14 +4,16 @@ import Carousel from "./components/Carousel"
 import Clock from './components/Clock.js'
 import DesktopIcon from "./components/desktopIcon";
 import Draggable from "react-draggable";
+import Gallery from "./components/gallery";
 import Image from "next/image";
 import ImageCarousel from "./components/imageCarousel";
 import MenuIcon from "./components/menuIcon";
+import Note from "./components/notes/note"
 import React from 'react';
+import { Suspense } from 'react'
 import Tab from "./components/tab"
 
-
-export default async function Home () {
+export default function Home () {
 
   return (
     <div className="bg-[url('/bg-def.png')] w-sreen h-screen bg-cover fixed w-full flex justify-center items-center">
@@ -49,9 +51,9 @@ export default async function Home () {
           <br />
           <p className="text-sm">Thanks for checking out my website! It is still a work in progress, but feel free to click around and check it out...</p>
           <br />
-          <p className="text-sm italic">The tabs with text are: about, resume, bakes.</p>
+          <p className="text-sm italic">The tabs with content are: about, resume, bakes, notes.</p>
           <p className="text-sm italic">All buttons and tabs are working.</p>
-          <p className="text-sm italic">Double click to open from a desktop icon, single click to open from a menu bar icon.</p>
+          <p className="text-sm italic">Double click to open from a desktop icon, single click to open from a menu bar icon. Tabs can be draggled from the top bar only.</p>
           <p className="text-sm italic">Desktop only; not yet integrated for smaller screen sizes :)</p>
         </div>
       </Tab>
@@ -61,7 +63,18 @@ export default async function Home () {
         </div>
       </Tab>
       <Tab i="notes" className="text-amber-950 bg-amber-200 " show=" hidden ">
-        notes
+        <div className="w-full h-full flex flex-row gap-10">
+          <div className="w-1/4 h-full bg-amber-100  pt-15 p-5 rounded-l-xl">
+            <p>hello</p>
+          </div>
+          <div className="w-3/4 h-full flex flex-col gap-10  pt-15 pb-5 pr-5">
+            <textarea placeholder="untitled" className="w-full h-1/7 font-bold"></textarea>
+            <textarea placeholder="empty note" className="w-full h-6/7"></textarea>
+          </div>  
+        </div>
+        
+        
+        
       </Tab>
       <Tab i="about" className="text-black bg-white " show=" hidden ">
         <div className="m-8 mt-16 flex gap-10">
@@ -195,7 +208,7 @@ export default async function Home () {
         <ImageCarousel className="" src={["/aebleskivers.jpeg", "/bolo-de-rolo.jpeg", "/bolo-de-rolo2.jpeg", "/burgermeister.jpeg", "/challah.jpeg", "/charlotte-cake.jpeg", "/chocolate-cake.jpeg", "/cocoa-coconut-tart.jpeg", "/coconut-tiramisu-cake.jpeg", "/cookie-cake.jpeg", "/cookie-dough-cake.jpeg", "/french-toast.jpeg", "/monster-cookies.jpeg", "/opera-cake.jpeg", "/orange-cake.jpeg", "/smore's-cookies.jpeg", "/tiramisu-cupcakes.jpeg"]} name={["Aebslesivers", "Guava Bolo de Rolo", "Cherry Bolo de Rolo", "\"Burgermeister\" Cupcakes", "Challah-Style French Toast Bread", "Vegan Raspberry Charlotte Cake", "Chocolate Cake", "Chocolate Coconut Date Tart", "Coconut Tiramisu Cake", "Cookie Dough Cake", "Cookie Dough Cake", "French Toast", "Monster Cookies", "Opera Cake", "Orange Cake", "Smore's Cookies", "Tiramisu Cupcakes"]}></ImageCarousel>
       </Tab>
       <Tab i="photos" className="text-black bg-white " show=" hidden ">
-        <></>
+        <Gallery className="w-full h-full" type="photos" content={["/aebleskivers.jpeg", "/bolo-de-rolo.jpeg", "/bolo-de-rolo2.jpeg", "/burgermeister.jpeg", "/challah.jpeg", "/charlotte-cake.jpeg", "/chocolate-cake.jpeg", "/cocoa-coconut-tart.jpeg", "/coconut-tiramisu-cake.jpeg", "/cookie-cake.jpeg", "/cookie-dough-cake.jpeg", "/french-toast.jpeg", "/monster-cookies.jpeg", "/opera-cake.jpeg", "/orange-cake.jpeg", "/smore's-cookies.jpeg", "/tiramisu-cupcakes.jpeg"]}/>
       </Tab>
       <Tab i="bio" className="" show=" hidden ">
           <p>Hi! Thanks for checking out this site :) </p>
@@ -206,21 +219,21 @@ export default async function Home () {
           <p>College is just a side hustle.</p>
           <p>I also sell unicorn themed jewelry which can be found at https://tinyurl.com/unicornjewels</p>
       </Tab>
-      <div className="footer flex flex-row p-2.5 pb-4">
+      <div className="footer flex flex-row p-2.5">
         <div className="flex flex-row gap-8 left-0 w-full app-box items-center text-sm">
-          <MenuIcon imageURL={"/message.svg"} i={"intro"} setWidth="36">
+          <MenuIcon imageURL={"/message.svg"} i={"intro"} setWidth="30">
             Intro
           </MenuIcon>
-          <MenuIcon imageURL={"/white-doc.svg"} i={"about"} setWidth="36">
+          <MenuIcon imageURL={"/white-doc.svg"} i={"about"} setWidth="30">
             About
           </MenuIcon>
-          <MenuIcon imageURL={"/white-doc.svg"} i={"skills"} setWidth="36">
+          <MenuIcon imageURL={"/white-doc.svg"} i={"skills"} setWidth="30">
             Skills
           </MenuIcon>
-          <MenuIcon imageURL={"/white-doc.svg"} i={"experience"} setWidth="36">
+          <MenuIcon imageURL={"/white-doc.svg"} i={"experience"} setWidth="30">
             Experience
           </MenuIcon>
-          <MenuIcon imageURL={"/white-res.svg"} i={"resume"} setWidth="36">
+          <MenuIcon imageURL={"/white-res.svg"} i={"resume"} setWidth="30">
             Resume
           </MenuIcon>
         </div>

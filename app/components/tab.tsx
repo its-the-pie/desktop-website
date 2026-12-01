@@ -70,19 +70,19 @@ const Tab = ({children, i, className, show}: {
     // return the tab div
     return (
         <div className={show + 'tab z-50' } id={i} onClick={clicked}>
-            <Draggable nodeRef={(nodeRef)} disabled={size ? false : true} bounds={'body'}  position={size ? {x : position[0], y : position[1]} : {x : 0, y : 0} } onDrag={(e,data) => {
+            <Draggable handle="span" nodeRef={(nodeRef)} disabled={size ? false : true} bounds={'body'}  position={size ? {x : position[0], y : position[1]} : {x : 0, y : 0} } onDrag={(e,data) => {
                 setPosition([ data.x, data.y ])
             }}>
         
-                <div className={className + (size ? ' w-150 h-100 absolute' : ' w-screen h-screen top-0 left-0 m-auto ') + '  rounded-xl text-xl shadow-black shadow-2xl top-1/4 left-1/4'}  ref={nodeRef} >
-                    <div className='absolute top-0 w-full h-10 bg-gray-400 flex flex-row gap-7'>
+                <div className={className + (size ? ' w-150 h-100 absolute' : ' w-screen h-screen top-0 left-0 m-auto ') + '  rounded-xl text-xl shadow-black shadow-2xl top-1/4 left-1/4'}  ref={nodeRef}>
+                    <span><div className='absolute top-0 w-full h-10 bg-gray-400 flex flex-row gap-7'>
                         <div className='flex flex-row p-3 gap-1'>
                             <button className='rounded-3xl w-4 h-4 bg-red-500 text-xs' onClick={close}>x</button>
                             <button className='rounded-3xl w-4 h-4 bg-yellow-500 text-xs' onClick={diminish}>-</button>
                             <button className='rounded-3xl w-4 h-4 bg-green-500 text-xs' onClick={changeSize}>/</button>
                         </div>
                         <div className=' text-xl bg-white my-1 px-10 rounded-md'>{i}</div>
-                    </div>
+                    </div></span>
                     
                     {children}
                 </div>

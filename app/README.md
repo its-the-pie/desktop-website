@@ -43,6 +43,9 @@ Citations for any code not written by you or the instructor
 - www.npmjs.com/package/react-draggable
 - https://stackoverflow.com/questions/77778063/get-current-date-in-the-server-side-of-Next.js-13
 - https://stackoverflow.com/questions/72472717/different-css-based-on-url
+- https://github.com/react-grid-layout/react-draggable/blob/master/example/example-styles.css
+- https://www.w3schools.com/howto/howto_css_disable_resize_textarea.asp
+- 
 
  
 The grade you think you have earned, based on the grading rubric below, with justi

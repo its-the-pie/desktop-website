@@ -34,6 +34,21 @@ h6 {
   font-size: smaller;
 }
 
+/* make it so that you cannot modify the size of a textbox */
+textarea {
+  resize: none;
+}
+
+.button {
+  background-color: #1c5f3a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #124127;
+}
+
 .full-app {
   display: flex;
   flex-direction: column;
