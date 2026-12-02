@@ -30,6 +30,7 @@ const DesktopIcon = ({children, imageURL, i, setWidth}: {
             }
         })
     }
+
 // this is where the div is formatted and returned, using the given tab data
     return (
         <Draggable nodeRef={nodeRef}>

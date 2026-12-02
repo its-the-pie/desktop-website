@@ -41,7 +41,7 @@ const ImageCarousel = ({className, src, name} : {
                     alt={currSrc}
                     width={1000}
                     height={1000}
-                    className="size-full object-scale-down pointer-events-none overflow-clip relative object-cover"
+                    className="size-full object-scale-down pointer-events-none overflow-clip relative"
                 />
             </div>
             <div className="w-1/2 ">

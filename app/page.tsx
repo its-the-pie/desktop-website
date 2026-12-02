@@ -4,11 +4,12 @@ import Carousel from "./components/Carousel"
 import Clock from './components/Clock.js'
 import DesktopIcon from "./components/desktopIcon";
 import Draggable from "react-draggable";
+import File from "./components/files";
 import Gallery from "./components/gallery";
 import Image from "next/image";
 import ImageCarousel from "./components/imageCarousel";
 import MenuIcon from "./components/menuIcon";
-import Note from "./components/notes/note"
+import Note from "./components/notes"
 import React from 'react';
 import { Suspense } from 'react'
 import Tab from "./components/tab"
@@ -16,7 +17,7 @@ import Tab from "./components/tab"
 export default function Home () {
 
   return (
-    <div className="bg-[url('/bg-def.png')] w-sreen h-screen bg-cover fixed w-full flex justify-center items-center">
+    <div className="bg-[url('/photos/bg-def.png')] w-sreen h-screen bg-cover fixed w-full flex justify-center items-center">
       <main className="sidebar z-30 flex flex-row gap-10 p-10 fixed left-0 top-0">
         <div className="app-box flex flex-col gap-10 flex-wrap pb-10 h-160 items-center text-sm">
           <DesktopIcon imageURL={"/white-file.svg"} i={"files"} setWidth="48">
@@ -58,29 +59,16 @@ export default function Home () {
         </div>
       </Tab>
       <Tab i="files" className="text-blue-950 bg-blue-300 " show=" hidden ">
-        <div>
-          <h1>Files</h1>
-        </div>
+        <File/>
       </Tab>
-      <Tab i="notes" className="text-amber-950 bg-amber-200 " show=" hidden ">
-        <div className="w-full h-full flex flex-row gap-10">
-          <div className="w-1/4 h-full bg-amber-100  pt-15 p-5 rounded-l-xl">
-            <p>hello</p>
-          </div>
-          <div className="w-3/4 h-full flex flex-col gap-10  pt-15 pb-5 pr-5">
-            <textarea placeholder="untitled" className="w-full h-1/7 font-bold"></textarea>
-            <textarea placeholder="empty note" className="w-full h-6/7"></textarea>
-          </div>  
-        </div>
-        
-        
-        
+      <Tab i="notes" className="text-amber-950 bg-amber-200 " show=" hidden ">        
+        <Note/>
       </Tab>
       <Tab i="about" className="text-black bg-white " show=" hidden ">
         <div className="m-8 mt-16 flex gap-10">
           <div className="content-center w-1/3">
             <Image
-              src="/profile.jpeg"
+              src="/photos/profile.jpeg"
               alt="Profile Picture"
               width={200}
               height={200}
@@ -205,10 +193,10 @@ export default function Home () {
 
       </Tab>
       <Tab i="bakes" className="text-black bg-white " show=" hidden ">
-        <ImageCarousel className="" src={["/aebleskivers.jpeg", "/bolo-de-rolo.jpeg", "/bolo-de-rolo2.jpeg", "/burgermeister.jpeg", "/challah.jpeg", "/charlotte-cake.jpeg", "/chocolate-cake.jpeg", "/cocoa-coconut-tart.jpeg", "/coconut-tiramisu-cake.jpeg", "/cookie-cake.jpeg", "/cookie-dough-cake.jpeg", "/french-toast.jpeg", "/monster-cookies.jpeg", "/opera-cake.jpeg", "/orange-cake.jpeg", "/smore's-cookies.jpeg", "/tiramisu-cupcakes.jpeg"]} name={["Aebslesivers", "Guava Bolo de Rolo", "Cherry Bolo de Rolo", "\"Burgermeister\" Cupcakes", "Challah-Style French Toast Bread", "Vegan Raspberry Charlotte Cake", "Chocolate Cake", "Chocolate Coconut Date Tart", "Coconut Tiramisu Cake", "Cookie Dough Cake", "Cookie Dough Cake", "French Toast", "Monster Cookies", "Opera Cake", "Orange Cake", "Smore's Cookies", "Tiramisu Cupcakes"]}></ImageCarousel>
+        <ImageCarousel className="" src={["/photos/bakes/aebleskivers.jpeg", "/photos/bakes/bolo-de-rolo.jpeg", "/photos/bakes/bolo-de-rolo2.jpeg", "/photos/bakes/burgermeister.jpeg", "/photos/bakes/challah.jpeg", "/photos/bakes/charlotte-cake.jpeg", "/photos/bakes/chocolate-cake.jpeg", "/photos/bakes/cocoa-coconut-tart.jpeg", "/photos/bakes/coconut-tiramisu-cake.jpeg", "/photos/bakes/cookie-cake.jpeg", "/photos/bakes/cookie-dough-cake.jpeg", "/photos/bakes/french-toast.jpeg", "/photos/bakes/monster-cookies.jpeg", "/photos/bakes/opera-cake.jpeg", "/photos/bakes/orange-cake.jpeg", "/photos/bakes/smore's-cookies.jpeg", "/photos/bakes/tiramisu-cupcakes.jpeg"]} name={["Aebslesivers", "Guava Bolo de Rolo", "Cherry Bolo de Rolo", "\"Burgermeister\" Cupcakes", "Challah-Style French Toast Bread", "Vegan Raspberry Charlotte Cake", "Chocolate Cake", "Chocolate Coconut Date Tart", "Coconut Tiramisu Cake", "Cookie Dough Cake", "Cookie Dough Cake", "French Toast", "Monster Cookies", "Opera Cake", "Orange Cake", "Smore's Cookies", "Tiramisu Cupcakes"]}></ImageCarousel>
       </Tab>
       <Tab i="photos" className="text-black bg-white " show=" hidden ">
-        <Gallery className="w-full h-full" type="photos" content={["/aebleskivers.jpeg", "/bolo-de-rolo.jpeg", "/bolo-de-rolo2.jpeg", "/burgermeister.jpeg", "/challah.jpeg", "/charlotte-cake.jpeg", "/chocolate-cake.jpeg", "/cocoa-coconut-tart.jpeg", "/coconut-tiramisu-cake.jpeg", "/cookie-cake.jpeg", "/cookie-dough-cake.jpeg", "/french-toast.jpeg", "/monster-cookies.jpeg", "/opera-cake.jpeg", "/orange-cake.jpeg", "/smore's-cookies.jpeg", "/tiramisu-cupcakes.jpeg"]}/>
+        <Gallery className="w-full h-full" type="photos" content={["/photos/aebleskivers.jpeg", "/photos/bolo-de-rolo.jpeg", "/photos/bolo-de-rolo2.jpeg", "/photos/burgermeister.jpeg", "/photos/challah.jpeg", "/photos/charlotte-cake.jpeg", "/photos/chocolate-cake.jpeg", "/photos/cocoa-coconut-tart.jpeg", "/photos/coconut-tiramisu-cake.jpeg", "/photos/cookie-cake.jpeg", "/photos/cookie-dough-cake.jpeg", "/photos/french-toast.jpeg", "/photos/monster-cookies.jpeg", "/photos/opera-cake.jpeg", "/photos/orange-cake.jpeg", "/photos/smore's-cookies.jpeg", "/photos/tiramisu-cupcakes.jpeg"]}/>
       </Tab>
       <Tab i="bio" className="" show=" hidden ">
           <p>Hi! Thanks for checking out this site :) </p>

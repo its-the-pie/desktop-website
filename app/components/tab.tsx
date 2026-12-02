@@ -14,6 +14,7 @@ const Tab = ({children, i, className, show}: {
     // whether or not we show it on load
     show : string
 }) => {
+
     const nodeRef = useRef(null);
 
     // handle the size & size-styling of the tab
@@ -54,7 +55,7 @@ const Tab = ({children, i, className, show}: {
         const tab = document.getElementById(i)
         // hide the tab
         tab? tab.style.display = "none" : ""
-        console.log(document.getElementById(i+"Menu"))
+        console.log(document.getElementById(i + "Menu"))
         const icon = document.getElementById(i + "Menu")
         // show the blue dot
         icon? icon.classList.add("bg-blue-300") : ""
