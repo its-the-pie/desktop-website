@@ -5,7 +5,6 @@ import Clock from './components/Clock.js'
 import DesktopIcon from "./components/desktopIcon";
 import Draggable from "react-draggable";
 import File from "./components/files";
-import Gallery from "./components/gallery";
 import Image from "next/image";
 import ImageCarousel from "./components/imageCarousel";
 import MenuIcon from "./components/menuIcon";
