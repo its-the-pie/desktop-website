@@ -1,6 +1,5 @@
 'use client'
 import Image from "next/image"
-import Photos from "./photos";
 
 const Gallery = ({className, type, content} : {
     // style
@@ -15,7 +14,6 @@ const Gallery = ({className, type, content} : {
     // return the component
     return (
         <div className={className}>
-            <Photos/>
             <Image
             src="/bg.jpeg"
                 alt=""

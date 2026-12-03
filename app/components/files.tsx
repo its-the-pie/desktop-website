@@ -7,7 +7,7 @@ const File = () => {
     useEffect(()=>{
         async function run() {
             const data = await fetch("https://api.github.com/repos/its-the-pie/desktop-website/contents/app")
-            console.log(await data.json())
+            // console.log(await data.json())
         }
 
         run();

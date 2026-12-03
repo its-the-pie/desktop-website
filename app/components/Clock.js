@@ -16,7 +16,7 @@ function Clock() {
     }, []) // the [] are an empty dependency array; this allows the effect to only run once on mount
 
     // formatting
-    const formattedTime = currentTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }).slice(0,8);
+    const formattedTime = currentTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     const formattedDate = currentTime.toDateString().slice(0,10);
     
     // return the component

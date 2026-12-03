@@ -10,6 +10,7 @@ import Image from "next/image";
 import ImageCarousel from "./components/imageCarousel";
 import MenuIcon from "./components/menuIcon";
 import Note from "./components/notes"
+import Photos from "./components/photos";
 import React from 'react';
 import { Suspense } from 'react'
 import Tab from "./components/tab"
@@ -196,7 +197,7 @@ export default function Home () {
         <ImageCarousel className="" src={["/photos/bakes/aebleskivers.jpeg", "/photos/bakes/bolo-de-rolo.jpeg", "/photos/bakes/bolo-de-rolo2.jpeg", "/photos/bakes/burgermeister.jpeg", "/photos/bakes/challah.jpeg", "/photos/bakes/charlotte-cake.jpeg", "/photos/bakes/chocolate-cake.jpeg", "/photos/bakes/cocoa-coconut-tart.jpeg", "/photos/bakes/coconut-tiramisu-cake.jpeg", "/photos/bakes/cookie-cake.jpeg", "/photos/bakes/cookie-dough-cake.jpeg", "/photos/bakes/french-toast.jpeg", "/photos/bakes/monster-cookies.jpeg", "/photos/bakes/opera-cake.jpeg", "/photos/bakes/orange-cake.jpeg", "/photos/bakes/smore's-cookies.jpeg", "/photos/bakes/tiramisu-cupcakes.jpeg"]} name={["Aebslesivers", "Guava Bolo de Rolo", "Cherry Bolo de Rolo", "\"Burgermeister\" Cupcakes", "Challah-Style French Toast Bread", "Vegan Raspberry Charlotte Cake", "Chocolate Cake", "Chocolate Coconut Date Tart", "Coconut Tiramisu Cake", "Cookie Dough Cake", "Cookie Dough Cake", "French Toast", "Monster Cookies", "Opera Cake", "Orange Cake", "Smore's Cookies", "Tiramisu Cupcakes"]}></ImageCarousel>
       </Tab>
       <Tab i="photos" className="text-black bg-white " show=" hidden ">
-        <Gallery className="w-full h-full" type="photos" content={["/photos/aebleskivers.jpeg", "/photos/bolo-de-rolo.jpeg", "/photos/bolo-de-rolo2.jpeg", "/photos/burgermeister.jpeg", "/photos/challah.jpeg", "/photos/charlotte-cake.jpeg", "/photos/chocolate-cake.jpeg", "/photos/cocoa-coconut-tart.jpeg", "/photos/coconut-tiramisu-cake.jpeg", "/photos/cookie-cake.jpeg", "/photos/cookie-dough-cake.jpeg", "/photos/french-toast.jpeg", "/photos/monster-cookies.jpeg", "/photos/opera-cake.jpeg", "/photos/orange-cake.jpeg", "/photos/smore's-cookies.jpeg", "/photos/tiramisu-cupcakes.jpeg"]}/>
+        <Photos/>
       </Tab>
       <Tab i="bio" className="" show=" hidden ">
           <p>Hi! Thanks for checking out this site :) </p>
