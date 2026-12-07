@@ -7,17 +7,18 @@ import Draggable from "react-draggable";
 import File from "./components/files";
 import Image from "next/image";
 import ImageCarousel from "./components/imageCarousel";
+import Link from "next/link";
 import MenuIcon from "./components/menuIcon";
 import Note from "./components/notes"
-import Photos from "./components/photos";
+import Photos from "./components/photos/photos";
 import React from 'react';
 import { Suspense } from 'react'
 import Tab from "./components/tab"
 
-export default function Home () {
+export default function Home() {
 
   return (
-    <div className="bg-[url('/photos/bg-def.png')] w-sreen h-screen bg-cover fixed w-full flex justify-center items-center">
+    <div className="bg-[url('/photos/bg-def.png')] w-screen h-screen bg-cover fixed flex justify-center items-center">
       <main className="sidebar z-30 flex flex-row gap-10 p-10 fixed left-0 top-0">
         <div className="app-box flex flex-col gap-10 flex-wrap pb-10 h-160 items-center text-sm">
           <DesktopIcon imageURL={"/white-file.svg"} i={"files"} setWidth="48">
@@ -59,10 +60,10 @@ export default function Home () {
         </div>
       </Tab>
       <Tab i="files" className="text-blue-950 bg-blue-300 " show=" hidden ">
-        <File/>
+        <File />
       </Tab>
-      <Tab i="notes" className="text-amber-950 bg-amber-200 " show=" hidden ">        
-        <Note/>
+      <Tab i="notes" className="text-amber-950 bg-amber-200 " show=" hidden ">
+        <Note />
       </Tab>
       <Tab i="about" className="text-black bg-white " show=" hidden ">
         <div className="m-8 mt-16 flex gap-10">
@@ -96,7 +97,72 @@ export default function Home () {
         skills
       </Tab>
       <Tab i="experience" className="text-black bg-white " show=" hidden ">
-        experience
+        <div className="experience w-full h-full  p-5 ">
+          <div className="w-full h-full overflow-scroll pt-10">
+            <div className="work">
+              <h1 className="text-resSub text-lg font-bold">Work Experience:</h1>
+              <h1 className="text-base">The Daily Planet, Burlington — <i>Server, Host/Support</i></h1>
+              <h1 className="text-resHeading text-sm">MAY 2025 - PRESENT</h1>
+
+              <br />
+              <h1 className="text-base">Butter Bar and Kitchen, Burlington — <i>Host/Support</i></h1>
+              <h1 className="text-resHeading text-sm">SEPTEMBER 2024 - MAY 2025</h1>
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://stepoutvt.org/">Step Out VT</Link></u>, Burlington/Remote — <i>Website Manager & Developer</i></h1>
+              <h1 className="text-resHeading text-sm">AUGUST 2024 - PRESENT</h1>
+            </div>
+
+            <div className="cs">
+              <br />
+              <h1 className="text-resSub text-lg font-bold">Computer Science:</h1>
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/93126/fall-2026/computer-science/comp-prog-i-for-cs-majors/CS-1210-I/">Python</Link></u><i className="text-xs"> — CS 1210</i></h1>
+              <h1 className="text-resHeading text-sm">2025: Student.</h1>
+              <h1 className="text-resHeading text-sm">2026: Teacher's Assistant.</h1>
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/90844/fall-2026/computer-science/intermediate-programming/CS-2100-A/">Intermediate Programming</Link></u> (in Java)<i className="text-xs"> — CS 2100</i></h1>
+              <h1 className="text-resHeading text-sm">Basics of OOP, inheritance, polymorphism, data structures.</h1>
+
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/92512/fall-2026/computer-science/data-struc-algorithms/CS-2240-A/">Data Structures and Algorithms</Link></u><i className="text-xs"> — CS 2240</i> and <u><Link href="https://learn.uvm.edu/course/202609/91861/fall-2026/computer-science/advanced-programming/CS-2300-A/">Advanced Programming</Link></u><i className="text-xs"> — CS 2240</i> (both in C++) </h1>
+              <h1 className="text-resHeading text-sm">More data structures, sorting algorithms, heaps, stacks, etc...</h1>
+              <h1 className="text-resHeading text-sm">Focus on student-driven projects and collaboration.</h1>
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/90211/fall-2026/computer-science/computer-organization/CS-2210-A/">Computer Organization</Link></u><i className="text-xs"> — CS 2210</i></h1>
+              <h1 className="text-resHeading text-sm">Intro to computer system organization; data, assembly, CPU, etc...</h1>
+
+              <br />
+              <h1 className="text-base"><i>Personal projects in</i></h1>
+              <h1 className="text-resHeading text-sm">Ruby, HTML/CSS/Js, NextJs</h1>
+            </div>
+
+            <div className="stats">
+              <br />
+              <h1 className="text-resSub text-lg font-bold">Statistics:</h1>
+              <h1 className="text-base">Basic Statistical Methods <u><Link href="https://learn.uvm.edu/course/202601/13291/spring-2026/statistics/basic-statistical-methods-1/STAT-1410-I/">1</Link></u><i className="text-xs"> — STAT 1410</i> and <u><Link href="https://www.uvm.edu/summer/course/202606/61224/summer-2026/statistics/basic-statistical-methods-2/">2</Link></u> <i className="text-xs"> — STAT 2830</i></h1>
+              <h1 className="text-resHeading text-sm">Statistical analyses, using JMP and excel.</h1>
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/92192/fall-2026/computer-science/intro-to-data-science/CS-1870-A/">Intro to Data Science</Link></u> (in R)<i className="text-xs"> — CS 1870</i> and <u><Link href="https://learn.uvm.edu/course/202609/92967/fall-2026/statistics/intermediate-data-science/STAT-2870-A/">Intermediate Data Science</Link></u> (in Python)<i className="text-xs"> — STAT 2870</i></h1>
+              <h1 className="text-resHeading text-sm">Working with data in R and Python. Modeling, analyzing, etc...</h1>
+
+              <br />
+              <h1 className="text-base"><u><Link href="https://learn.uvm.edu/course/202609/92964/fall-2026/statistics/applied-probability/STAT-2510-A/">Applied Probability</Link></u><i className="text-xs"> — STAT 2510</i></h1>
+              <h1 className="text-resHeading text-sm">Basics of probability, discrete models, continuous models, random number generation.</h1>
+
+            </div>
+
+            <div className="other hidden">
+              <br />
+              <h1 className="text-resSub text-lg font-bold">Other:</h1>
+            </div>
+
+          </div>
+
+        </div>
       </Tab>
       <Tab i="resume" className="text-black bg-white " show=" hidden ">
         <div className="m-12 h-8/10 overflow-scroll flex flex-row gap-10">
@@ -112,7 +178,7 @@ export default function Home () {
             <div className="experience">
               <h1 className="text-resSub text-lg font-bold">EXPERIENCE</h1>
               <h1 className="text-base"><b>The Daily Planet</b>, Burlington — <i>Server, Host/Support</i></h1>
-              <h1 className="text-resHeading text-xs">MAY 2025 - PRESENT</h1>
+              <h1 className="text-resHeading text-sm">MAY 2025 - PRESENT</h1>
               <ul className={"text-sm list-disc list-inside ml-5 leading-5"}>
                 <li>Serving sections of up to ten tables.</li>
                 <li>Managing the seating of up to four sections (32 tables) while balancing customer satisfaction with restaurant, server, and kitchen capacity to create a pleasurable experience for all.</li>
@@ -196,16 +262,16 @@ export default function Home () {
         <ImageCarousel className="" src={["/photos/bakes/aebleskivers.jpeg", "/photos/bakes/bolo-de-rolo.jpeg", "/photos/bakes/bolo-de-rolo2.jpeg", "/photos/bakes/burgermeister.jpeg", "/photos/bakes/challah.jpeg", "/photos/bakes/charlotte-cake.jpeg", "/photos/bakes/chocolate-cake.jpeg", "/photos/bakes/cocoa-coconut-tart.jpeg", "/photos/bakes/coconut-tiramisu-cake.jpeg", "/photos/bakes/cookie-cake.jpeg", "/photos/bakes/cookie-dough-cake.jpeg", "/photos/bakes/french-toast.jpeg", "/photos/bakes/monster-cookies.jpeg", "/photos/bakes/opera-cake.jpeg", "/photos/bakes/orange-cake.jpeg", "/photos/bakes/smore's-cookies.jpeg", "/photos/bakes/tiramisu-cupcakes.jpeg"]} name={["Aebslesivers", "Guava Bolo de Rolo", "Cherry Bolo de Rolo", "\"Burgermeister\" Cupcakes", "Challah-Style French Toast Bread", "Vegan Raspberry Charlotte Cake", "Chocolate Cake", "Chocolate Coconut Date Tart", "Coconut Tiramisu Cake", "Cookie Dough Cake", "Cookie Dough Cake", "French Toast", "Monster Cookies", "Opera Cake", "Orange Cake", "Smore's Cookies", "Tiramisu Cupcakes"]}></ImageCarousel>
       </Tab>
       <Tab i="photos" className="text-black bg-white " show=" hidden ">
-        <Photos/>
+        <Photos />
       </Tab>
       <Tab i="bio" className="" show=" hidden ">
-          <p>Hi! Thanks for checking out this site :) </p>
-          <p>Let me tell you more about myself;</p>
-          <p>My name is Yasmin, and I an avid unicorn believer.</p>
-          <p>Aside from computer science, I am always on the lookout for unicorns, and potatoes!</p>
-          <p>My dream is to be a potato farmer!</p>
-          <p>College is just a side hustle.</p>
-          <p>I also sell unicorn themed jewelry which can be found at https://tinyurl.com/unicornjewels</p>
+        <p>Hi! Thanks for checking out this site :) </p>
+        <p>Let me tell you more about myself;</p>
+        <p>My name is Yasmin, and I an avid unicorn believer.</p>
+        <p>Aside from computer science, I am always on the lookout for unicorns, and potatoes!</p>
+        <p>My dream is to be a potato farmer!</p>
+        <p>College is just a side hustle.</p>
+        <p>I also sell unicorn themed jewelry which can be found at https://tinyurl.com/unicornjewels</p>
       </Tab>
       <div className="footer flex flex-row p-2.5">
         <div className="flex flex-row gap-8 left-0 w-full app-box items-center text-sm">

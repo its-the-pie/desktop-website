@@ -82,7 +82,7 @@ const Tab = ({children, i, className, show}: {
                             <button className='rounded-3xl w-4 h-4 bg-yellow-500 text-xs' onClick={diminish}>-</button>
                             <button className='rounded-3xl w-4 h-4 bg-green-500 text-xs' onClick={changeSize}>/</button>
                         </div>
-                        <div className=' text-xl bg-white my-1 px-10 rounded-md'>{i}</div>
+                        <div className=' text-xl bg-white my-1 px-10 rounded-md pointer-events-none'>{i}</div>
                     </div></span>
                     
                     {children}

@@ -19,8 +19,13 @@ interface Photo {
 
 
 const Photos = () => {
+    // initializing URL array
     const [photos, setPhotos] = useState<string[]>([]);
-    
+
+    // is the image small
+    const [isBig, setIsBig] = useState(false)
+    const [bigPhoto, setBigPhoto] = useState("/photos/bakes/aebleskivers.jpeg")
+
     const baseURL = "https://api.github.com/repos/its-the-pie/desktop-website/contents"
 
     // Oskar helped here
@@ -52,43 +57,37 @@ const Photos = () => {
         iter("/public/photos");
     }, [])
 
+    /*
     useEffect(() => {
         console.log("Current Photos: ", photos)
     }, [photos])
 
+    */
+   
     return (
-        <div className="w-full h-full pt-15 pb-5">
-            <div className="w-full h-full p-5 grid grid-cols-5 gap-x-5 gap-y-2 overflow-scroll">
-            {photos.map((name, index) => {
-                return (
-                    <div key={index}>
-                        <Image
-                        src={"/" + name}
-                        alt={name}
-                        width={1000}
-                        height={1000}
-                        className="size-full object-scale-down pointer-events-none overflow-clip relative"
-                        />
-                    </div>
-                    
-                )
-            })}
+        <div className="w-full h-full p-5">
+            <div className={"w-full h-full pt-15 pb-5 grid grid-cols-5 gap-x-5 gap-y-2 overflow-scroll"}>
+                {photos.map((name, index) => {
+                    return (
+                        <div key={index} onClick={() => {
+                            setBigPhoto("/photos/bakes/" + name)
+                            setIsBig(!isBig)
+                            console.log({ isBig })
+                        }}>
+                            <Image
+                                src={"/photos/bakes/" + name}
+                                alt={name}
+                                width={1000}
+                                height={1000}
+                                className={"size-full object-scale-down pointer-events-none overflow-clip"}
+                            />
+                        </div>
+                    )
+                })}
+            </div>
         </div>
-        </div>
-        
+
     );
-
-
-    /* return (
-        <div className="w-full h-full pt-15 p-5">
-            <ul>
-                {all_photos.map((source) => (
-                    <li>{source}</li>
-                ))}
-            </ul>
-            
-      </div>
-    ) */
 }
 
 export default Photos;
